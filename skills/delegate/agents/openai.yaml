@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delegate"
+  short_description: "当工头，把活外包给其他 AI，省 Claude 的 token"
+  default_prompt: "把这个活派出去："

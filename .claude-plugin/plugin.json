@@ -1,0 +1,13 @@
+{
+  "name": "ushi-skills",
+  "description": "ushi02's agent skills for study and development workflows.",
+  "author": { "name": "ushi02", "url": "https://github.com/ushi02" },
+  "homepage": "https://github.com/ushi02/skills",
+  "repository": "https://github.com/ushi02/skills",
+  "license": "MIT",
+  "keywords": ["skills", "agent-skills", "claude-code", "codex", "delegation"],
+  "skills": [
+    "./skills/delegate",
+    "./skills/setup-delegate"
+  ]
+}

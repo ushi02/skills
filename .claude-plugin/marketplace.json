@@ -1,0 +1,14 @@
+{
+  "name": "ushi02",
+  "owner": { "name": "ushi02", "url": "https://github.com/ushi02" },
+  "description": "ushi02's agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "ushi-skills",
+      "source": "./",
+      "description": "Agent skills for study and development workflows.",
+      "category": "productivity",
+      "keywords": ["skills", "agent-skills", "claude-code", "codex"]
+    }
+  ]
+}
