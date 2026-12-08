@@ -16,7 +16,7 @@ description: 建或改 delegate 用的工人名册：查本机有哪些 AI 工�
 
 每次只问一个问题，每步开头说「第 N 步，共 5 步」。设置文件已存在时先读它，把里面的内容当默认答案，每步只问要不要改。
 
-1. **查工具。** 读 [../delegate/references/workers.md](../delegate/references/workers.md)，对里面每个命令跑 `command -v`；Ollama 先试 `curl -s --max-time 5 <地址>/api/tags`，连不上就问用户有没有跳板机（ssh 主机名），经它再试。把找到的工具和 Ollama 模型列给用户，问还有没有清单外在用的；清单外的工具照 workers.md 末尾「加新工人」处理。**完成**：用户确认工具清单。
+1. **查工具。** 读 [../delegate/references/workers.md](../delegate/references/workers.md)，对里面每个命令跑 `command -v`；Ollama 先试 `curl -s --max-time 5 <地址>/api/tags`，连不上就问用户 Ollama 是否在远程服务器上、本机能 ssh 到哪台（主机名），经它再试。DeepSeek 等 API 先看 key 有没有配好（见 workers.md），没有就教用户自己写进 key 文件，不要让他把 key 贴进对话。把找到的工具和 Ollama 模型列给用户，问还有没有清单外在用的；清单外的工具照 workers.md 末尾「加新工人」处理。**完成**：用户确认工具清单。
 2. **问额度。** 每家是订阅、API 按量付费、免费（本地），还是没有。能查额度的顺手查（如 `agy usage`）。**完成**：每个工具都知道怎么付钱，没有额度的不进名册。
 3. **问长短。** 一家一家问：擅长什么、不适合什么。用户说不上来时，给它和一个用户熟悉的模型派同一个小任务，把两份结果并排给他看再请他说。Ollama 模型多时，只问用户实际想用的两三个。**完成**：每个工人都有一句擅长、一句不适合。
 4. **派活规矩。** 问用户有哪些硬规矩，举例启发但不替他定，例如：
@@ -36,10 +36,11 @@ description: 建或改 delegate 用的工人名册：查本机有哪些 AI 工�
 | 工人 | 付费 | 擅长 | 不适合 | 只读命令 | 动手命令 |
 |---|---|---|---|---|---|
 | Codex <模型> | 订阅 | <擅长> | <不适合> | `codex exec -s read-only --ignore-rules -C <目录> -o "$OUT" "$(cat "$BRIEF")" </dev/null` | `codex exec -s workspace-write -C <worktree> -o "$OUT" "$(cat "$BRIEF")" </dev/null` |
-| Ollama <模型> | 免费 | <擅长> | 读代码库、动手、最新消息 | `DELEGATE_OLLAMA_URL=<地址> DELEGATE_OLLAMA_SSH=<跳板机> <delegate 目录>/scripts/ask-ollama.sh -m <模型> -f <文件> -o "$OUT" "$(cat "$BRIEF")"` | — |
+| DeepSeek <模型> | API | <擅长> | 读代码库、动手 | `<delegate 目录>/scripts/ask-deepseek.sh -m <模型> -f <文件> -o "$OUT" "$(cat "$BRIEF")"` | — |
+| Ollama <模型> | 免费 | <擅长> | 读代码库、动手、最新消息 | `DELEGATE_OLLAMA_URL=<地址> DELEGATE_OLLAMA_SSH=<ssh 主机名，可省> <delegate 目录>/scripts/ask-ollama.sh -m <模型> -f <文件> -o "$OUT" "$(cat "$BRIEF")"` | — |
 
 派活规矩：
 - <用户定的规矩，一条一行>
 ```
 
-Ollama 那行的 `<delegate 目录>` 写成 delegate skill 实际安装位置的绝对路径。
+Ollama、DeepSeek 行的 `<delegate 目录>` 写成 delegate skill 实际安装位置的绝对路径。

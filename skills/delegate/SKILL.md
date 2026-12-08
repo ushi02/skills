@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: 当工头，把活外包给本机的其他 AI（Codex、Antigravity、实验室 Ollama 等），省 Claude 的 token。用于：换一家审代码、要第二意见、派别的模型写一块代码、读论文做笔记、翻译、出题自测、批量摘要。触发词：派出去、外包、让 codex 看看、让 gemini 查、丢给本地模型、delegate、second opinion、outsource this。
+description: 当工头，把活外包给本机的其他 AI（Codex、Antigravity、Ollama、DeepSeek API 等），省 Claude 的 token。用于：换一家审代码、要第二意见、派别的模型写一块代码、读论文做笔记、翻译、出题自测、批量摘要。触发词：派出去、外包、让 codex 看看、让 gemini 查、丢给本地模型、问问 deepseek、delegate、second opinion、outsource this。
 ---
 
 # 派活

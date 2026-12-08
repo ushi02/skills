@@ -8,7 +8,7 @@
 
 | Skill | 干什么 |
 |---|---|
-| [`delegate`](skills/delegate/SKILL.md) | 让 Claude 当工头，把活外包给本机的其他 AI（Codex、Antigravity、本地/实验室 Ollama），省 Claude 的 token。审代码换一家、读论文做笔记、翻译、出题、并行写代码。 |
+| [`delegate`](skills/delegate/SKILL.md) | 让 Claude 当工头，把活外包给本机的其他 AI（Codex、Antigravity、本地或远程 Ollama、DeepSeek API），省 Claude 的 token。审代码换一家、读论文做笔记、翻译、出题、并行写代码。 |
 | [`setup-delegate`](skills/setup-delegate/SKILL.md) | 问答式建一份「工人名册」：查本机工具、问额度和长短、定规矩、试跑命令，写进每个对话自动加载的设置文件。手动调用：`/setup-delegate`。 |
 
 ## 安装

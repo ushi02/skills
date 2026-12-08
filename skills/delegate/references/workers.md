@@ -40,19 +40,32 @@ cd <worktree> && agy --mode accept-edits --model <模型> -p "$(cat "$BRIEF")" <
 - `--sandbox` 只限制终端命令，不拦它自己的写文件工具，所以只读活靠说明里写「不要创建或修改任何文件」加事后 `git status` 兜底。
 - 输出走标准输出，没有 `-o`。
 
-## Ollama（本地或实验室服务器上的模型）
+## Ollama（本机或远程服务器上的模型）
 
-不会读文件、不会动手，只做文字活。免费，材料不出本地/实验室网络。用本 skill 的脚本调用：
+不会读文件、不会动手，只做文字活。免费，材料不出你自己的机器或服务器。用本 skill 的脚本调用：
 
 ```bash
 scripts/ask-ollama.sh -m <模型> -f paper.pdf -f notes.md -o "$OUT" "$(cat "$BRIEF")"
 ```
 
 - `-f` 可以重复：脚本在本机读文件（PDF 用 `pdftotext` 转文字）后直接发给模型，**你不用读这些文件**，这是省 token 的关键。
-- 地址从环境变量读：`DELEGATE_OLLAMA_URL`（默认 `http://localhost:11434`）；本机连不到、要经跳板机时设 `DELEGATE_OLLAMA_SSH=<ssh 主机名>`。名册里会写好这两个值，调用时放在命令前面。
+- 地址从环境变量读：`DELEGATE_OLLAMA_URL`（默认 `http://localhost:11434`）；Ollama 在远程服务器上、本机只能 ssh 过去时设 `DELEGATE_OLLAMA_SSH=<ssh 主机名>`，脚本会经它转发。名册里会写好这两个值，调用时放在命令前面。
 - `-t` 打开思考模式（慢，适合推理题）；`-c <数字>` 调上下文长度，默认 32768。
 - 专用翻译模型（如 PLaMo translate）不认指令，会把指令一起翻译。用翻译模式：`ask-ollama.sh -m <模型> -T Chinese:Japanese -f 原文.md -o "$OUT"`，不需要说明。
 - `curl <地址>/api/tags` 列出可用模型。
+
+## DeepSeek API
+
+不会读文件、不会动手，只做文字活；按量付费，很便宜。材料会发到 DeepSeek 的服务器。用本 skill 的脚本调用：
+
+```bash
+scripts/ask-deepseek.sh -m <模型> -f paper.pdf -o "$OUT" "$(cat "$BRIEF")"
+```
+
+- `-f` 同 Ollama 脚本：脚本在本机读文件后直接发出去，你不用读。
+- key 从环境变量 `DEEPSEEK_API_KEY` 读，没有就读 `~/.config/delegate/deepseek_key`（权限 600）。**不要让用户把 key 贴进对话**，让他自己写进这个文件。
+- `-l` 列出这个 key 能用的模型；不写 `-m` 时用 `DELEGATE_DEEPSEEK_MODEL`，再没有就用 `deepseek-flash`。
+- `-s` 加系统提示词。
 
 ## 加新工人
 
