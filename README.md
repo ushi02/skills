@@ -1,7 +1,5 @@
 # ushi02 / skills
 
-我自己日常学习和开发用的 agent skills。Claude Code、Codex 等支持 Agent Skills 的工具都能用。
-
 *My personal agent skills for study and development workflows (docs in Chinese).*
 
 ## Skills
